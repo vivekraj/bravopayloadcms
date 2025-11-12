@@ -35,8 +35,36 @@ export const hero: Field = {
           label: 'Low Impact',
           value: 'lowImpact',
         },
+        {
+          label: 'Custom Hero',
+          value: 'custom',
+        },
       ],
       required: true,
+    },
+    {
+      name: 'customTitle',
+      type: 'text',
+      label: 'Hero Title',
+      admin: {
+        condition: (_, { type } = {}) => type === 'custom',
+      },
+    },
+    {
+      name: 'customDescription',
+      type: 'textarea',
+      label: 'Hero Description',
+      admin: {
+        condition: (_, { type } = {}) => type === 'custom',
+      },
+    },
+    {
+      name: 'customTrustBadge',
+      type: 'text',
+      label: 'Trust Badge Text',
+      admin: {
+        condition: (_, { type } = {}) => type === 'custom',
+      },
     },
     {
       name: 'richText',
@@ -52,6 +80,9 @@ export const hero: Field = {
         },
       }),
       label: false,
+      admin: {
+        condition: (_, { type } = {}) => type !== 'custom',
+      },
     },
     linkGroup({
       overrides: {
@@ -62,7 +93,7 @@ export const hero: Field = {
       name: 'media',
       type: 'upload',
       admin: {
-        condition: (_, { type } = {}) => ['highImpact', 'mediumImpact'].includes(type),
+        condition: (_, { type } = {}) => ['highImpact', 'mediumImpact', 'custom'].includes(type),
       },
       relationTo: 'media',
       required: true,

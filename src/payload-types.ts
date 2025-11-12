@@ -157,7 +157,10 @@ export interface Page {
   id: number;
   title: string;
   hero: {
-    type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact';
+    type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact' | 'custom';
+    customTitle?: string | null;
+    customDescription?: string | null;
+    customTrustBadge?: string | null;
     richText?: {
       root: {
         type: string;
@@ -1060,6 +1063,9 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         type?: T;
+        customTitle?: T;
+        customDescription?: T;
+        customTrustBadge?: T;
         richText?: T;
         links?:
           | T
